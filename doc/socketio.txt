@@ -1,0 +1,297 @@
+*socketio.txt*  Interactive Socket.IO client for Neovim
+
+==============================================================================
+CONTENTS                                                     *socketio-contents*
+
+    1. Introduction .......................... |socketio-introduction|
+    2. Quick Start (.sio files) .............. |socketio-sio-files|
+    3. Requirements .......................... |socketio-requirements|
+    4. Setup ................................. |socketio-setup|
+    5. Commands .............................. |socketio-commands|
+    6. UI keymaps ............................ |socketio-keymaps|
+    7. Profiles .............................. |socketio-profiles|
+    8. Lua API ............................... |socketio-api|
+    9. Health ................................ |socketio-health|
+
+==============================================================================
+1. INTRODUCTION                                          *socketio-introduction*
+
+socketio.nvim is an interactive Socket.IO client for Neovim. It supports a
+Kulala-style `.sio` buffer workflow (`<CR>` to run blocks) as well as a
+floating multi-pane live stream UI. The Lua plugin manages the UI, profiles,
+completions, logs, and persisted emit history. A small Node.js bridge in
+`bridge/index.js` uses the official `socket.io-client` package for protocol
+compatibility.
+
+==============================================================================
+2. QUICK START (.SIO FILES)                                 *socketio-sio-files*
+
+Create any `*.sio` or `*.socketio` file in any project (or run
+|:SocketIONew|), place your cursor inside a block, and press `<CR>`: >
+
+    @url = http://localhost:3000
+    @namespace = /chat
+    @token = ${SOCKETIO_TOKEN}
+
+    ### Send a chat message
+    EMIT chat:message
+    {
+      "room": "general",
+      "text": "hello world"
+    }
+
+    ### Wait for acknowledgement
+    ACK ping
+    {
+      "ts": {{$timestamp}}
+    }
+
+    ### Listen for a server event
+    LISTEN notification:new
+<
+Supported file/block variables: `@url`, `@namespace`, `@path`, `@profile`,
+`@token`, `@auth`, `@headers`, `@query`, `@transports`, `@reconnection`,
+`@timeout`, `@ackTimeout`, and custom `@name = value` variables interpolated
+via `{{name}}` or `${ENV_VAR}`. Dynamic tokens include `{{$timestamp}}`,
+`{{$unix}}`, `{{$iso}}`, `{{$randomInt}}`, and `{{$uuid}}`.
+
+Buffer-local keymaps in `filetype=socketio`:
+  `<CR>`, `<C-s>`     Run the block under the cursor (auto-connects if needed).
+  `<C-a>`             Run the block under the cursor with acknowledgement.
+  `]]`, `[[`          Jump to next / previous `###` block.
+
+Running a block opens a live response split (`q` close, `x` clear, `y` yank,
+`P` pause, `u` switch to full floating UI) without stealing cursor focus.
+
+==============================================================================
+3. REQUIREMENTS                                          *socketio-requirements*
+
+  - Neovim 0.10+
+  - Node.js 18+
+  - npm to install the bridge dependency: `cd bridge && npm install`, or run
+    |:SocketIOInstall|.
+
+==============================================================================
+4. SETUP                                                      *socketio-setup*
+
+Install the plugin once in Neovim (zero setup required; `setup()` is
+optional). Example with `lazy.nvim`: >
+
+    { "yourname/socketio.nvim" }
+<
+To customize defaults, call `require("socketio").setup(opts)`: >
+
+    require("socketio").setup({
+      url = "http://localhost:3000",
+      namespace = "/",
+      path = "/socket.io",
+      transports = { "websocket" },
+      reconnection = true,
+      timeout = 10000,
+      ack_timeout = 5000,
+      on_any = true,
+      listeners = {},
+      bridge = {
+        auto_install = "prompt", -- true | false | "prompt"
+      },
+      ui = {
+        split_position = "auto", -- "auto" | "right" | "bottom"
+      },
+      -- history_file = false,
+      -- history_file = "~/socketio-history.json",
+    })
+<
+CamelCase aliases such as `extraHeaders`, `onAny`, `ackTimeout`, `logLimit`,
+`historyLimit`, `defaultProfile`, `autoInstall`, `splitPosition`, and
+`reconnectionAttempts` are accepted. Switching directories triggers
+`DirChanged`, automatically reloading the nearest `.socketio.json`.
+
+Emit history is persisted by default in
+`stdpath("data")/socketio_nvim/history.json` (respecting `history_limit`).
+Set `history_file = false` to disable persistence, or set a path to override.
+Profiles, saved events, and `defaultProfile` live in `.socketio.json`.
+
+==============================================================================
+5. COMMANDS                                                *socketio-commands*
+
+:SocketIO[!] [profile|url]                                         *:SocketIO*
+    Unified entry point: inside a `.sio` buffer with no arguments, runs the
+    block under the cursor; outside `.sio`, toggles the UI; with a profile or
+    URL argument, opens the UI and connects in one step.
+
+:SocketIORun[!]                                                 *:SocketIORun*
+    Run the `.sio` block under the cursor (`!` forces acknowledgement).
+
+:SocketIONew [path]                                             *:SocketIONew*
+    Open or create a starter `.sio` file (defaults to `events.sio`).
+
+:SocketIOConnect [profile|url]                                  *:SocketIOConnect*
+    Connect using a saved profile, a URL, or the default profile.
+
+:SocketIODisconnect                                          *:SocketIODisconnect*
+    Disconnect and stop the bridge process.
+
+:SocketIOEmit[!] <event> [json_payload]                          *:SocketIOEmit*
+    Emit an event from the command line. With `!` (or via
+    |:SocketIOEmitAck|) wait for an acknowledgement.
+
+:SocketIOEmitAck <event> [json_payload]                       *:SocketIOEmitAck*
+    Emit an event and wait for an acknowledgement.
+
+:SocketIOEmitSelection[!] <event>                        *:SocketIOEmitSelection*
+    Visual/range command: emit selected lines as the JSON payload. With `!`
+    wait for an acknowledgement.
+
+:SocketIOListen <event>                                       *:SocketIOListen*
+    Subscribe to a named event.
+
+:SocketIOUnlisten <event>                                   *:SocketIOUnlisten*
+    Remove a named event listener.
+
+:SocketIOOnAny [on|off|toggle]                              *:SocketIOOnAny*
+    Enable, disable, or toggle the `onAny` wildcard listener.
+
+:SocketIOClear [logs|history|all]                            *:SocketIOClear*
+    Clear the event log, emit history, or both.
+
+:SocketIOStatus                                               *:SocketIOStatus*
+    Show current connection, bridge, listener, and history status.
+
+:SocketIOInstall                                             *:SocketIOInstall*
+    Install the bridge npm dependencies (`npm install`).
+
+:SocketIOOpen                                                   *:SocketIOOpen*
+    Open the interactive UI.
+
+:SocketIOClose                                                 *:SocketIOClose*
+    Close the UI.
+
+:SocketIOToggle                                               *:SocketIOToggle*
+    Toggle the interactive UI.
+
+:SocketIOProfiles                                           *:SocketIOProfiles*
+    Show saved profiles, the default profile, and saved events.
+
+:SocketIOReloadProfiles                               *:SocketIOReloadProfiles*
+    Reload profiles from `~/.socketio.json` and the nearest `.socketio.json`.
+
+Completion is available for saved events (first argument of emit commands),
+profiles (|:SocketIOConnect|), and option values for |:SocketIOOnAny| and
+|:SocketIOClear|.
+
+==============================================================================
+6. UI KEYMAPS                                                *socketio-keymaps*
+
+The UI has a header, event pane, JSON payload pane, log pane, and a key-hint
+footer. It adapts to narrow or short terminals (including a compact
+borderless layout), wraps header errors, and closes all panes when any main
+pane window is closed. `<Tab>` and `<S-Tab>` cycle focus between event,
+payload, and log panes in normal mode.
+
+Event / payload panes:
+  `<CR>`, `<C-s>`     Emit the current event (honors ACK mode).
+  `<C-a>`             Emit the current event and wait for an acknowledgement.
+  `A`                 Toggle ACK mode; `[ACK]` appears in emitter titles.
+  `=`                 Pretty-format the JSON payload.
+  `q`                 Close the UI.
+  `?`                 Show help.
+
+Loaded templates, saved events, and history payloads are shown pretty-printed;
+payloads are compacted before emission so the wire payload is unchanged.
+
+Log pane:
+  `f`                 Filter log by event name (empty clears).
+  `o`                 Toggle the `onAny` wildcard listener.
+  `l`, `L`            Listen / unlisten for a named event.
+  `x`                 Clear the log.
+  `y`                 Yank the payload or message under the cursor.
+  `<CR>`              Replay the event on the log entry under the cursor.
+  `P`                 Pause or resume live log updates (`[PAUSED]` header).
+  `p`                 Switch profile from saved profiles.
+  `e`                 Load a saved event template into the emitter.
+  `h`                 Pick a previous event and re-emit it.
+  `H`                 Immediately re-emit the last event.
+  `c`, `d`            Connect / disconnect.
+  `?`, `q`            Show help / close the UI.
+
+==============================================================================
+7. PROFILES                                                *socketio-profiles*
+
+Profiles are loaded from `~/.socketio.json` and the nearest `.socketio.json`
+in the current directory or its parents (project settings override user
+settings). String values support `${ENV_VAR}` interpolation; missing variables
+are reported and substituted with an empty string. Switching profiles resets
+runtime listeners and `onAny` to the resolved profile/config values.
+
+Example `.socketio.json`: >
+
+    {
+      "defaultProfile": "local",
+      "profiles": {
+        "local": {
+          "url": "http://localhost:3000",
+          "namespace": "/",
+          "path": "/socket.io",
+          "auth": { "token": "${SOCKETIO_TOKEN}" },
+          "extraHeaders": { "x-client": "nvim" },
+          "query": { "client": "socketio-nvim" },
+          "transports": ["websocket"],
+          "reconnection": true,
+          "ackTimeout": 5000
+        },
+        "staging": {
+          "url": "${SOCKETIO_URL}",
+          "namespace": "/admin",
+          "listeners": ["server:hello", "notifications"]
+        }
+      },
+      "events": {
+        "echo": {
+          "event": "echo",
+          "payload": { "hello": "world" },
+          "ack": false
+        },
+        "ping": "ping"
+      }
+    }
+<
+`events` can be an object map or a list of objects with a `"name"` field.
+Use `"payloadRaw"` for a raw JSON payload string and `"ack": true` to wait for
+an acknowledgement.
+
+Payload notes:
+  - An empty or omitted payload sends zero arguments.
+  - A top-level JSON array is spread into multiple Socket.IO arguments. To
+    send a single array argument, wrap it in another array: `[[1, 2]]`.
+  - Acknowledgements use `ack_timeout` (default 5000 ms) and report
+    `ack_timeout` on timeout. ACK log entries include round-trip latency in
+    milliseconds, for example `(12ms)`.
+
+==============================================================================
+8. LUA API                                                       *socketio-api*
+
+    local sio = require("socketio")
+
+    sio.setup({ url = "http://localhost:3000" })
+    sio.connect("local")                 -- profile name, URL, or options table
+    sio.emit("echo", '{"hello":"world"}')
+    sio.emit_with_ack("ping", nil, { timeout = 2000 })
+    sio.listen("server:event")
+    sio.unlisten("server:event")
+    sio.set_on_any(true)
+    local logs = sio.get_logs()
+    print(sio.status_text())
+    print(sio.statusline())
+    sio.install_bridge()
+    sio.disconnect()
+
+Additional helpers: `sio.emit_from_range(event, line1, line2, opts)`,
+`sio.toggle_on_any()`, `sio.statusline(opts)`, and `sio._debug()`.
+
+==============================================================================
+9. HEALTH                                                     *socketio-health*
+
+Run `:checkhealth socketio` to verify Neovim, Node.js, npm, the bridge script,
+the installed `socket.io-client` dependency, and the bridge handshake.
+
+vim:tw=78:ts=8:ft=help:norl:

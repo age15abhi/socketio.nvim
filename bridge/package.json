@@ -1,0 +1,20 @@
+{
+  "name": "socketio-nvim-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thin NDJSON stdio bridge between socketio.nvim and the official Socket.IO client",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node ../tests/bridge_integration.test.js"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

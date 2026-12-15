@@ -1,0 +1,10 @@
+# Node dependencies
+bridge/node_modules/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
