@@ -1,6 +1,6 @@
 (function () {
   var root = document.documentElement;
-  var savedTheme = localStorage.getItem("sio_docs_theme");
+  var savedTheme = localStorage.getItem("sio_docs_theme_m3");
   if (savedTheme === "light" || savedTheme === "dark") {
     root.setAttribute("data-theme", savedTheme);
   }
@@ -8,14 +8,14 @@
   var themeBtn = document.getElementById("theme-toggle");
   if (themeBtn) {
     function syncLabel() {
-      var isLight = root.getAttribute("data-theme") === "light";
-      themeBtn.textContent = isLight ? "Dark Mode" : "Light Mode";
+      var isDark = root.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = isDark ? "Light theme" : "Dark theme";
     }
     syncLabel();
     themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("sio_docs_theme", next);
+      localStorage.setItem("sio_docs_theme_m3", next);
       syncLabel();
     });
   }

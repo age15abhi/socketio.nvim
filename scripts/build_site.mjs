@@ -350,13 +350,13 @@ function buildPageShell({ step, stepIdx, bodyHtml, headings, searchIndexJson }) 
     `</nav>`;
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(step.navLabel)} — socketio.nvim Docs</title>
   <meta name="description" content="${escapeHtml(step.shortDesc)}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161926'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='34' fill='%237aa2f7'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a73e8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='34' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -370,10 +370,10 @@ function buildPageShell({ step, stepIdx, bodyHtml, headings, searchIndexJson }) 
     </div>
     <div class="topbar-right">
       <div class="search-box">
-        <input id="doc-search" class="search-input" type="search" placeholder="Search docs, commands, keys..." autocomplete="off">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search documentation..." autocomplete="off">
         <div id="search-results" class="search-results"></div>
       </div>
-      <button id="theme-toggle" class="icon-btn" type="button">Light Mode</button>
+      <button id="theme-toggle" class="icon-btn" type="button">Dark theme</button>
       <a class="icon-btn" href="https://github.com/age15abhi/socketio.nvim" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </header>
