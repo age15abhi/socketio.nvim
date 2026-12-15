@@ -1,12 +1,25 @@
 # socketio.nvim
 
-Simple, universal Socket.IO client for Neovim—works across every project with zero per-project setup.
+`socketio.nvim` is a simple Socket.IO client plugin for Neovim. It works across all projects with zero per-project setup.
 
-Test Socket.IO events Kulala-style from a single `.sio` file (`<CR>` on any block) or open the live multi-pane UI via `:SocketIO`. A thin Node.js bridge (`bridge/index.js`) uses `socket.io-client` for full Socket.IO compatibility.
+You can send Socket.IO events from a `.sio` request file with `<CR>` or open the interactive dashboard with `:SocketIO`. A Node.js bridge (`bridge/index.js`) uses `socket.io-client` for full Socket.IO support.
 
-## Quick Start (30 Seconds)
+![socketio.nvim demo](doc/media/demo.gif)
 
-Install once in `lazy.nvim` (no `setup()` required):
+Watch the high-definition video at [doc/media/demo.webm](doc/media/demo.webm), or open the [Full Documentation](doc/README.md).
+
+## Documentation Guides
+
+- [Documentation Index](doc/README.md)
+- [Installation Guide](doc/installation.md)
+- [Quick Start](doc/quick-start.md)
+- [Request Files (`.sio` and `.socketio`)](doc/sio-files.md)
+- [User Interface and Commands](doc/ui-and-commands.md)
+- [Profiles, Settings, and Lua API](doc/profiles-and-api.md)
+
+## Quick Start
+
+Install the plugin once with `lazy.nvim`. No `setup()` call is necessary.
 
 ```lua
 {
@@ -15,9 +28,9 @@ Install once in `lazy.nvim` (no `setup()` required):
 }
 ```
 
-## Install with an AI Agent (Zero Effort)
+## Install with an AI Agent
 
-Pick the prompt for your operating system and paste it into your AI coding agent (Claude Code, Codex, Gemini, Cursor, etc.). Each prompt installs and verifies `socketio.nvim` in seconds.
+Select the prompt for your platform and paste it into your AI agent. Each prompt installs `socketio.nvim` and confirms the setup without manual steps.
 
 ### Windows Prompt
 
@@ -64,7 +77,8 @@ Follow these steps:
 7. Report the edited config path, added keymaps, and how to run `:SocketIONew` and press `<CR>` to test events.
 ```
 
-Create any `events.sio` file (or run `:SocketIONew` in any project):
+1. Open Neovim in a project folder and type `:SocketIONew`.
+2. Update `events.sio` or use the generated example blocks below:
 
 ```text
 @url = http://localhost:3000
@@ -83,17 +97,19 @@ ACK ping
 }
 ```
 
-Put your cursor on any block and press `<CR>` (or `<C-a>` for ack). The plugin connects automatically, keeps the socket open between runs, and displays live `OUT`, `ACK`, and `IN` responses in a side split.
+3. Put the cursor on a block and press `<CR>` (or press `<C-a>` for acknowledgement).
 
-## Requirements
+The plugin connects on its own, keeps the socket open across operations, and shows `OUT`, `ACK`, and `IN` responses in a live side split. Look at [Quick Start](doc/quick-start.md) for the visual walkthrough.
 
-- Neovim 0.10+
-- Node.js 18+
-- npm (to install `socket.io-client` once: `cd bridge && npm install`, or run `:SocketIOInstall` / accept the prompt on first connect)
+## System Requirements
 
-## Optional `setup()` Configuration
+- Neovim version 0.10 or newer
+- Node.js version 18 or newer
+- The `npm` package tool (`:SocketIOInstall` or `cd bridge && npm install`)
 
-All defaults work out of the box without calling `setup()`. Customize only what you want:
+## Optional `setup()` Options
+
+All defaults work without a `setup()` call. Pass only the keys that you want to change.
 
 ```lua
 {
@@ -121,78 +137,80 @@ All defaults work out of the box without calling `setup()`. Customize only what 
 }
 ```
 
-Run `:checkhealth socketio` to verify Neovim, Node.js, npm, the bridge script, `socket.io-client`, and the bridge handshake.
+Type `:checkhealth socketio` inside Neovim to confirm that Neovim, Node.js, `npm`, the bridge script, `socket.io-client`, and the bridge handshake pass. See [Installation Guide](doc/installation.md) for details.
 
-## `.sio` / `.socketio` File Format
+## Request Files (`.sio` and `.socketio`)
 
-Blocks are separated by `###`. File-level `@var = value` variables and block headers (`Url:`, `Namespace:`, `Profile:`, `Token:`, `Auth:`, `Headers:`, `Query:`, `Ack:`, `Timeout:`) support `${ENV_VAR}` and `{{var}}` interpolation, plus dynamic tokens `{{$timestamp}}`, `{{$unix}}`, `{{$iso}}`, `{{$randomInt}}`, and `{{$uuid}}`.
+Use `###` lines to divide request blocks. File-level `@var = value` variables and block headers accept `${ENV_VAR}` and `{{var}}` values. Supported headers are `Url:`, `Namespace:`, `Profile:`, `Token:`, `Auth:`, `Headers:`, `Query:`, `Ack:`, and `Timeout:`. Dynamic tokens include `{{$timestamp}}`, `{{$unix}}`, `{{$iso}}`, `{{$randomInt}}`, and `{{$uuid}}`.
 
-Supported directives: `EMIT <event>`, `ACK <event>`, `LISTEN <event>`, `UNLISTEN <event>`, `CONNECT [profile|url]`, and `DISCONNECT`. Buffer keymaps in `filetype=socketio`: `<CR>` / `<C-s>` run block under cursor, `<C-a>` runs with ack, and `]]` / `[[` jump between blocks. In the live split: `q` closes, `x` clears, `y` yanks, `P` pauses, and `u` opens the full interactive UI.
+Accepted directives include `EMIT <event>`, `ACK <event>`, `LISTEN <event>`, `UNLISTEN <event>`, `CONNECT [profile|url]`, and `DISCONNECT`. In `.sio` buffers, `<CR>` or `<C-s>` sends the block under cursor, `<C-a>` requests acknowledgement, and `]]` or `[[` moves between blocks. Inside the response split, `q` closes, `x` clears, `y` copies, `P` pauses updates, and `u` opens the dashboard. See [Request Files](doc/sio-files.md) for the complete reference.
 
 ## Configuration Details
 
-CamelCase aliases are accepted for convenience (`extraHeaders`, `onAny`, `ackTimeout`, `logLimit`, `historyLimit`, `defaultProfile`, `autoInstall`, `splitPosition`, `reconnectionAttempts`, and related options). Profile-specific options override the global options, switching working directories (`DirChanged`) reloads the nearest `.socketio.json`, and `:SocketIOConnect` accepts a profile name, a URL, or a Lua options table via `require("socketio").connect({ ... })`.
+CamelCase option keys such as `extraHeaders`, `onAny`, `ackTimeout`, `logLimit`, `historyLimit`, `defaultProfile`, `autoInstall`, `splitPosition`, and `reconnectionAttempts` work alongside snake_case keys. Profile options override global options, and `DirChanged` reloads the nearest `.socketio.json` when the folder changes.
 
-Emit history is persisted by default in `stdpath("data")/socketio_nvim/history.json` (respecting `history_limit`). Set `history_file = false` to disable persistence, or set a path to override it. Profiles, saved events, and `defaultProfile` live in `.socketio.json`.
+Emit history saves to `stdpath("data")/socketio_nvim/history.json` up to `history_limit`. Set `history_file = false` to stop history storage, or give a custom path.
 
 ## Commands
 
-| Command | Description |
+| Command | Function |
 | --- | --- |
-| `:SocketIO[!] [profile\|url]` | Smart command: runs `.sio` block at cursor, opens UI + connects to target, or toggles UI |
-| `:SocketIORun[!]` | Run the `.sio` block under the cursor (`!` forces acknowledgement) |
-| `:SocketIONew [path]` | Create or open a starter `.sio` file (defaults to `events.sio`) |
-| `:SocketIOConnect [profile\|url]` | Connect using a saved profile, a URL, or the default profile |
+| `:SocketIO[!] [profile\|url]` | In `.sio` files, send block at cursor, with target, open UI and connect, or toggle UI |
+| `:SocketIORun[!]` | Send the `.sio` block under the cursor (`!` requests acknowledgement) |
+| `:SocketIONew [path]` | Make or open a `.sio` request file (defaults to `events.sio`) |
+| `:SocketIOConnect [profile\|url]` | Connect with a saved profile name, URL, or default profile |
 | `:SocketIODisconnect` | Disconnect and stop the bridge process |
-| `:SocketIOEmit[!] <event> [json_payload]` | Emit an event from the command line (`!` waits for an acknowledgement) |
+| `:SocketIOEmit[!] <event> [json_payload]` | Emit an event from command mode (`!` waits for an acknowledgement) |
 | `:SocketIOEmitAck <event> [json_payload]` | Emit an event and wait for an acknowledgement |
-| `:SocketIOEmitSelection[!] <event>` | Emit selected lines as the JSON payload (visual/range command) |
-| `:SocketIOListen <event>` | Subscribe to a named event |
+| `:SocketIOEmitSelection[!] <event>` | Emit selected lines as the JSON payload |
+| `:SocketIOListen <event>` | Subscribe to a named server event |
 | `:SocketIOUnlisten <event>` | Remove a named event listener |
-| `:SocketIOOnAny [on\|off\|toggle]` | Enable, disable, or toggle the `onAny` wildcard listener |
-| `:SocketIOClear [logs\|history\|all]` | Clear the event log, emit history, or both |
-| `:SocketIOStatus` | Show current connection, bridge, listener, and history status |
-| `:SocketIOInstall` | Install the bridge npm dependencies (`npm install`) |
+| `:SocketIOOnAny [on\|off\|toggle]` | Turn the `onAny` wildcard listener on or off |
+| `:SocketIOClear [logs\|history\|all]` | Clear the event log, emit history, or the two together |
+| `:SocketIOStatus` | Display connection, bridge, listener, and history status |
+| `:SocketIOInstall` | Install bridge npm dependencies (`npm install`) |
 | `:SocketIOOpen` | Open the interactive UI |
 | `:SocketIOClose` | Close the UI |
 | `:SocketIOToggle` | Toggle the interactive UI |
-| `:SocketIOProfiles` | Show saved profiles, the default profile, and saved events |
-| `:SocketIOReloadProfiles` | Reload profiles from `~/.socketio.json` and nearest `.socketio.json` |
+| `:SocketIOProfiles` | Display saved profiles, the default profile, and saved event templates |
+| `:SocketIOReloadProfiles` | Reload profiles from `~/.socketio.json` and the nearest `.socketio.json` |
 
-`:SocketIOEmit`, `:SocketIOEmitAck`, and `:SocketIOEmitSelection` complete saved event names for the first argument; `:SocketIOConnect` completes profile names, and `:SocketIOOnAny` / `:SocketIOClear` complete their option values.
+`:SocketIOEmit`, `:SocketIOEmitAck`, and `:SocketIOEmitSelection` complete saved event names. `:SocketIOConnect` completes profile names, and `:SocketIOOnAny` and `:SocketIOClear` complete keyword arguments.
 
 ## Interactive UI Keymaps
 
-The UI has a header, an event pane, a JSON payload pane, a log pane, and a key-hint footer. It adapts to narrow or short terminals (including a compact borderless layout), wraps error text in the header, and closes all panes when any main pane window is closed. Use `<Tab>` and `<S-Tab>` in normal mode to cycle focus between the event, payload, and log panes.
+The dashboard displays a header, event pane, JSON payload pane, event log pane, and footer. It adapts to narrow or short terminals and closes all panes when one main pane closes. Press `<Tab>` and `<S-Tab>` in normal mode to cycle between panes.
 
-Event / payload panes:
+Event and payload panes:
 
-- `<CR>` or `<C-s>`: emit the current event (honors ACK mode)
+- `<CR>` or `<C-s>`: emit the current event with the active ACK flag
 - `<C-a>`: emit the current event and wait for an acknowledgement
-- `A`: toggle ACK mode; saved/history/log entries restore their ACK flag, and `[ACK]` appears in the emitter pane titles
-- `=`: pretty-format the JSON payload
-- `q`: close the UI; `?`: open help
+- `A`: toggle ACK mode (`[ACK]` shows in the emitter titles)
+- `=`: format the JSON payload
+- `q`: close the UI, or `?` to open built-in help
 
-Loaded templates, saved events, and history payloads are shown pretty-printed; payloads are compacted before emission so the wire payload is unchanged.
+Loaded templates, saved events, and history payloads appear formatted in the editor and compress before socket emission.
 
 Log pane:
 
-- `f`: filter log by event name (empty input clears the filter)
+- `f`: filter log entries by event name (submit empty input to clear)
 - `o`: toggle the `onAny` wildcard listener
-- `l` / `L`: listen / unlisten for a named event
-- `x`: clear the log
-- `y`: yank the payload or message under the cursor
-- `<CR>`: replay the event on the log entry under the cursor
-- `P`: pause or resume live log updates (`[PAUSED]` in the header)
+- `l` or `L`: add or remove a named event listener
+- `x`: clear the event log
+- `y`: copy the payload or message under the cursor
+- `<CR>`: replay the event from the log entry under the cursor
+- `P`: pause or resume live log updates (`[PAUSED]` shows in the header)
 - `p`: switch profile from saved profiles
 - `e`: load a saved event template into the emitter
-- `h`: pick a previous event and re-emit it; `H`: immediately re-emit the last event
-- `c`: connect (prompt for a profile name or URL); `d`: disconnect
-- `?`: show help; `q`: close the UI
+- `h` or `H`: select a previous event from history, or emit the last event at once
+- `c` or `d`: connect to a target, or disconnect the active socket
+- `q` or `?`: close the UI, or open help
+
+See [User Interface and Commands](doc/ui-and-commands.md) for full details.
 
 ## Profiles (`.socketio.json`)
 
-Profiles are loaded from `~/.socketio.json` and the nearest `.socketio.json` in the current directory or its parents (project settings override user settings). String values support `${ENV_VAR}` interpolation; missing variables are reported and substituted with an empty string. Switching profiles resets runtime listeners and `onAny` to the resolved profile/config values.
+The plugin loads `~/.socketio.json` first and then the nearest `.socketio.json` in project or parent folders. Project values override user values. String values expand `${ENV_VAR}` placeholders and substitute an empty string when a variable is absent.
 
 ```json
 {
@@ -221,20 +239,21 @@ Profiles are loaded from `~/.socketio.json` and the nearest `.socketio.json` in 
       "event": "echo",
       "payload": { "hello": "world" },
       "ack": false,
-      "description": "Send a test echo"
+      "description": "Echo test"
     },
     "ping": "ping"
   }
 }
 ```
 
-`events` can be an object map (shown above) or a list of objects with a `"name"` field. Use `"payloadRaw"` to provide a raw JSON payload string, and `"ack": true` to make the saved event wait for an acknowledgement.
+The `events` section accepts an object map or an array of objects with a `"name"` field. Use `"payloadRaw"` for a raw JSON payload string, and `"ack": true` to request an acknowledgement.
 
-Payload notes:
+Payload rules:
 
-- An empty or omitted payload sends zero arguments.
-- A top-level JSON array is spread into multiple Socket.IO arguments (for example `[1, 2]` sends two arguments). To send a single array argument, wrap it in another array: `[[1, 2]]`.
-- Acknowledgements use `ack_timeout` (default 5000 ms) and report `ack_timeout` when the server does not respond in time. ACK log entries include the round-trip latency in milliseconds (for example `(12ms)`).
+- Leave the payload empty to send zero arguments.
+- Write a top-level JSON array such as `[1, 2]` to spread items into multiple Socket.IO arguments.
+- Wrap an array inside another array such as `[[1, 2]]` to send one array argument.
+- Acknowledgements obey `ack_timeout` (5000 ms by default) and print round-trip milliseconds in log entries.
 
 ## Lua API
 
@@ -255,4 +274,4 @@ sio.install_bridge()
 sio.disconnect()
 ```
 
-See `:help socketio` (and the in-UI `?` help) for a quick reference while connected.
+See [Profiles, Settings, and Lua API](doc/profiles-and-api.md), `:help socketio`, or `?` inside the UI for the full reference.
