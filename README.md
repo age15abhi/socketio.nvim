@@ -10,9 +10,26 @@ Install once in `lazy.nvim` (no `setup()` required):
 
 ```lua
 {
-  dir = "~/path/to/socketio.nvim",
+  "age15abhi/socketio.nvim",
   build = "cd bridge && npm install",
 }
+```
+
+## Install with an AI Agent (Zero Effort)
+
+Copy and paste this prompt into your AI coding agent (Claude Code, Codex, Gemini, Cursor, etc.) and it will install and verify `socketio.nvim` in your Neovim setup automatically:
+
+```text
+Install the Neovim plugin https://github.com/age15abhi/socketio.nvim in my local Neovim configuration and verify it works end to end.
+
+Follow these steps:
+1. Check prerequisites (`nvim --version` >= 0.10, `node --version` >= 18, and `npm --version`). If any prerequisite is missing, tell me what to install before continuing.
+2. Locate my Neovim configuration directory (`~/.config/nvim` on Linux/macOS or `%LOCALAPPDATA%\nvim` on Windows) and inspect how plugins and keymaps are managed (`lazy.nvim`, `vim-plug`, `packer`, or built-in `pack`).
+3. Add `"age15abhi/socketio.nvim"` using my existing plugin manager pattern with the bridge build step (`cd bridge && npm install`) and `lazy = false` so `.sio` files and `:SocketIO*` commands work immediately without calling `setup()`.
+4. Inspect my existing `<leader>` keymaps so nothing conflicts, then add convenient non-conflicting shortcuts for `:SocketIOToggle`, `:SocketIONew`, `:SocketIORun`, `:SocketIOConnect`, `:SocketIODisconnect`, and `:SocketIOProfiles` (for example `<leader>io`, `<leader>in`, `<leader>ir`, `<leader>ic`, `<leader>id`, `<leader>ip` if unused).
+5. Run my plugin manager sync/install headlessly (for `lazy.nvim`, `nvim --headless "+Lazy! sync" +qa`) so the plugin clones and `bridge/` npm dependencies install automatically.
+6. Verify the installation in headless Neovim by running `:checkhealth socketio` and confirming all checks pass (`OK Neovim`, `OK node`, `OK npm`, `OK bridge script`, `OK bridge dependency socket.io-client`, and `OK bridge smoke handshake`), and confirm `:SocketIO` and `.sio` filetype detection work.
+7. Report the exact config file you edited, the keymaps you added, and how I can create my first `.sio` file (`:SocketIONew`) and press `<CR>` to test events.
 ```
 
 Create any `events.sio` file (or run `:SocketIONew` in any project):
@@ -48,7 +65,7 @@ All defaults work out of the box without calling `setup()`. Customize only what 
 
 ```lua
 {
-  dir = "~/path/to/socketio.nvim",
+  "age15abhi/socketio.nvim",
   build = "cd bridge && npm install",
   opts = {
     url = "http://localhost:3000",
