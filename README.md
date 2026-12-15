@@ -17,19 +17,51 @@ Install once in `lazy.nvim` (no `setup()` required):
 
 ## Install with an AI Agent (Zero Effort)
 
-Copy and paste this prompt into your AI coding agent (Claude Code, Codex, Gemini, Cursor, etc.) and it will install and verify `socketio.nvim` in your Neovim setup automatically:
+Pick the prompt for your operating system and paste it into your AI coding agent (Claude Code, Codex, Gemini, Cursor, etc.). Each prompt installs and verifies `socketio.nvim` in seconds.
+
+### Windows Prompt
 
 ```text
-Install the Neovim plugin https://github.com/age15abhi/socketio.nvim in my local Neovim configuration and verify it works end to end.
+Install https://github.com/age15abhi/socketio.nvim in my Windows Neovim setup and verify it works end to end.
 
 Follow these steps:
-1. Check prerequisites (`nvim --version` >= 0.10, `node --version` >= 18, and `npm --version`). If any prerequisite is missing, tell me what to install before continuing.
-2. Locate my Neovim configuration directory (`~/.config/nvim` on Linux/macOS or `%LOCALAPPDATA%\nvim` on Windows) and inspect how plugins and keymaps are managed (`lazy.nvim`, `vim-plug`, `packer`, or built-in `pack`).
-3. Add `"age15abhi/socketio.nvim"` using my existing plugin manager pattern with the bridge build step (`cd bridge && npm install`) and `lazy = false` so `.sio` files and `:SocketIO*` commands work immediately without calling `setup()`.
-4. Inspect my existing `<leader>` keymaps so nothing conflicts, then add convenient non-conflicting shortcuts for `:SocketIOToggle`, `:SocketIONew`, `:SocketIORun`, `:SocketIOConnect`, `:SocketIODisconnect`, and `:SocketIOProfiles` (for example `<leader>io`, `<leader>in`, `<leader>ir`, `<leader>ic`, `<leader>id`, `<leader>ip` if unused).
-5. Run my plugin manager sync/install headlessly (for `lazy.nvim`, `nvim --headless "+Lazy! sync" +qa`) so the plugin clones and `bridge/` npm dependencies install automatically.
-6. Verify the installation in headless Neovim by running `:checkhealth socketio` and confirming all checks pass (`OK Neovim`, `OK node`, `OK npm`, `OK bridge script`, `OK bridge dependency socket.io-client`, and `OK bridge smoke handshake`), and confirm `:SocketIO` and `.sio` filetype detection work.
-7. Report the exact config file you edited, the keymaps you added, and how I can create my first `.sio` file (`:SocketIONew`) and press `<CR>` to test events.
+1. Check prerequisites in PowerShell (`nvim --version` >= 0.10, `node --version` >= 18, `npm.cmd --version` or `npm --version`). Note that PowerShell 5.1 uses `;` instead of `&&`. If anything is missing, tell me what to install (`winget install Neovim.Neovim` / `winget install OpenJS.NodeJS.LTS`) and stop.
+2. Inspect `%LOCALAPPDATA%\nvim` to see my plugin manager (`lazy.nvim`, `vim-plug`, `packer`, or built-in `pack`) and existing `<leader>` keymaps.
+3. Add `"age15abhi/socketio.nvim"` matching my config pattern with `build = "cd bridge && npm install"` and `lazy = false` (no `setup()` call needed).
+4. Add non-conflicting `<leader>` shortcuts for `:SocketIOToggle`, `:SocketIONew`, `:SocketIORun`, `:SocketIOConnect`, `:SocketIODisconnect`, and `:SocketIOProfiles` (for example `<leader>io`, `<leader>in`, `<leader>ir`, `<leader>ic`, `<leader>id`, `<leader>ip` if unused).
+5. Install headlessly: for `lazy.nvim` run `nvim --headless "+Lazy! sync" +qa`; for manual `pack`, clone into `%LOCALAPPDATA%\nvim-data\site\pack\plugins\start\socketio.nvim` and run `npm.cmd install` in `bridge`.
+6. Verify headlessly with `nvim --headless -c "checkhealth socketio" -c "%print" -c "qa!"` (all 6 checks OK) and verify `:SocketIO` exists and `.sio` resolves to filetype `socketio`.
+7. Report the edited config path, added keymaps, and how to run `:SocketIONew` and press `<CR>` to test events.
+```
+
+### Linux Prompt
+
+```text
+Install https://github.com/age15abhi/socketio.nvim in my Linux Neovim setup and verify it works end to end.
+
+Follow these steps:
+1. Check prerequisites (`nvim --version` >= 0.10, `node --version` >= 18, and `npm --version`, including nvm/fnm/volta paths if used). If anything is missing, tell me what to install and stop.
+2. Inspect `${XDG_CONFIG_HOME:-~/.config}/nvim` to see my plugin manager (`lazy.nvim`, `vim-plug`, `packer`, or built-in `pack`) and existing `<leader>` keymaps.
+3. Add `"age15abhi/socketio.nvim"` matching my config pattern with `build = "cd bridge && npm install"` and `lazy = false` (no `setup()` call needed).
+4. Add non-conflicting `<leader>` shortcuts for `:SocketIOToggle`, `:SocketIONew`, `:SocketIORun`, `:SocketIOConnect`, `:SocketIODisconnect`, and `:SocketIOProfiles` (for example `<leader>io`, `<leader>in`, `<leader>ir`, `<leader>ic`, `<leader>id`, `<leader>ip` if unused).
+5. Install headlessly: for `lazy.nvim` run `nvim --headless "+Lazy! sync" +qa`; for manual `pack`, clone into `${XDG_DATA_HOME:-~/.local/share}/nvim/site/pack/plugins/start/socketio.nvim` and run `(cd bridge && npm install)`.
+6. Verify headlessly with `nvim --headless -c "checkhealth socketio" -c "%print" -c "qa!"` (all 6 checks OK) and verify `:SocketIO` exists and `.sio` resolves to filetype `socketio`.
+7. Report the edited config path, added keymaps, and how to run `:SocketIONew` and press `<CR>` to test events.
+```
+
+### macOS Prompt
+
+```text
+Install https://github.com/age15abhi/socketio.nvim in my macOS Neovim setup and verify it works end to end.
+
+Follow these steps:
+1. Check prerequisites (`nvim --version` >= 0.10, `node --version` >= 18, and `npm --version`, checking `/opt/homebrew/bin`, `/usr/local/bin`, or nvm/fnm if needed). If anything is missing, tell me what to install (`brew install neovim node`) and stop.
+2. Inspect `~/.config/nvim` to see my plugin manager (`lazy.nvim`, `vim-plug`, `packer`, or built-in `pack`) and existing `<leader>` keymaps.
+3. Add `"age15abhi/socketio.nvim"` matching my config pattern with `build = "cd bridge && npm install"` and `lazy = false` (no `setup()` call needed).
+4. Add non-conflicting `<leader>` shortcuts for `:SocketIOToggle`, `:SocketIONew`, `:SocketIORun`, `:SocketIOConnect`, `:SocketIODisconnect`, and `:SocketIOProfiles` (for example `<leader>io`, `<leader>in`, `<leader>ir`, `<leader>ic`, `<leader>id`, `<leader>ip` if unused).
+5. Install headlessly: for `lazy.nvim` run `nvim --headless "+Lazy! sync" +qa`; for manual `pack`, clone into `~/.local/share/nvim/site/pack/plugins/start/socketio.nvim` and run `(cd bridge && npm install)`.
+6. Verify headlessly with `nvim --headless -c "checkhealth socketio" -c "%print" -c "qa!"` (all 6 checks OK) and verify `:SocketIO` exists and `.sio` resolves to filetype `socketio`.
+7. Report the edited config path, added keymaps, and how to run `:SocketIONew` and press `<CR>` to test events.
 ```
 
 Create any `events.sio` file (or run `:SocketIONew` in any project):
