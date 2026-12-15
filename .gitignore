@@ -1,6 +1,9 @@
 # Node dependencies
 bridge/node_modules/
 
+# Static site build output
+_site/
+
 # Editors and OS
 .DS_Store
 Thumbs.db

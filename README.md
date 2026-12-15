@@ -6,7 +6,7 @@ You can send Socket.IO events from a `.sio` request file with `<CR>` or open the
 
 ![socketio.nvim demo](doc/media/demo.gif)
 
-Watch the high-definition video at [doc/media/demo.webm](doc/media/demo.webm), or open the [Full Documentation](doc/README.md).
+Watch the high-definition video at [doc/media/demo.webm](doc/media/demo.webm), open the live [Documentation Website](https://age15abhi.github.io/socketio.nvim/), or read [Full Documentation](doc/README.md).
 
 ## Documentation Guides
 
