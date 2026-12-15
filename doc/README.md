@@ -10,7 +10,7 @@ Watch the high-definition video file at [demo.webm](media/demo.webm). The animat
 
 1. Do a check of the installation with `:checkhealth socketio`.
 2. Make a starter `.sio` request file with `:SocketIONew`.
-3. Send an event and read the live response split with `<CR>`.
+3. Send an event with `Enter` (`<CR>`) and read the live response split.
 4. Send an acknowledgement request and view round-trip time in milliseconds.
 5. Open the full user interface and filter or send events.
 

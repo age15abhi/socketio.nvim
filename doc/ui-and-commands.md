@@ -18,21 +18,23 @@ Note: On narrow or short terminals, the layout changes to vertical stack mode or
 
 ## Dashboard Keymaps
 
+Note: Tables show regular keyboard labels first and Neovim key names in parentheses, such as `Enter` (`<CR>`) and `Ctrl+a` (`<C-a>`).
+
 ### All Panes
 
 | Keymap | Mode | Action |
 | --- | --- | --- |
-| `<Tab>` | Normal | Move focus to the next pane |
-| `<S-Tab>` | Normal | Move focus to the previous pane |
-| `?` | Normal | Open the built-in keymap help popup |
-| `q` | Normal | Close all dashboard windows |
+| `Tab` (`<Tab>`) | `Normal` | Move focus to the next pane |
+| `Shift+Tab` (`<S-Tab>`) | `Normal` | Move focus to the previous pane |
+| `?` | `Normal` | Open the built-in keymap help popup |
+| `q` | `Normal` | Close all dashboard windows |
 
 ### Event and Payload Panes
 
 | Keymap | Mode | Action |
 | --- | --- | --- |
-| `<CR>` or `<C-s>` | `Normal`, `Insert` | Emit the event and JSON payload |
-| `<C-a>` | `Normal`, `Insert` | Emit the event and wait for an acknowledgement |
+| `Enter` (`<CR>`) or `Ctrl+s` (`<C-s>`) | `Normal`, `Insert` | Emit the event and JSON payload |
+| `Ctrl+a` (`<C-a>`) | `Normal`, `Insert` | Emit the event and wait for an acknowledgement |
 | `A` | Normal | Toggle ACK mode on or off (`[ACK]` in pane title) |
 | `=` | Normal | Format the JSON payload |
 
@@ -48,7 +50,7 @@ Note: Saved events, history entries, and replayed log entries restore their orig
 | `L` | Remove a named server event listener |
 | `x` | Clear all entries in the log pane |
 | `y` | Copy the payload or text under the cursor |
-| `<CR>` | Replay the event and payload from the log entry under the cursor |
+| `Enter` (`<CR>`) | Emit the event and payload from the log entry under the cursor again |
 | `P` | Pause or resume live log updates (`[PAUSED]` in header) |
 | `p` | Pick and switch to a saved profile from `.socketio.json` |
 | `e` | Pick a saved event template and load it into the emitter |

@@ -103,8 +103,8 @@ When the cursor triggers a block whose target matches the active connection, the
 
 | Keymap | Action |
 | --- | --- |
-| `<CR>` or `<C-s>` | Send the request block under the cursor |
-| `<C-a>` | Send the block under the cursor and wait for an acknowledgement |
+| `Enter` (`<CR>`) or `Ctrl+s` (`<C-s>`) | Send the request block under the cursor |
+| `Ctrl+a` (`<C-a>`) | Send the block under the cursor and wait for an acknowledgement |
 | `]]` | Move the cursor to the next `###` request block |
 | `[[` | Move the cursor to the previous `###` request block |
 

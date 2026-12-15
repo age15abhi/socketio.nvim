@@ -28,7 +28,7 @@ Put this specification in your `lazy.nvim` plugin directory:
 
 ### Setup with Keymaps
 
-You can add keymaps in the plugin specification for quick daily access. First make sure that your `<leader>i` keys have no conflict in your configuration.
+You can add keymaps in the plugin specification for quick daily access. First make sure that your `<leader>i` keys (where `<leader>` is your Neovim leader key) have no conflict in your configuration.
 
 ```lua
 {
@@ -118,7 +118,7 @@ Note: You can set the `bridge.auto_install` option to `true`, `false`, or `"prom
 Start the built-in health tool after setup to make sure that each component works.
 
 1. Open Neovim.
-2. Type `:checkhealth socketio` and press `<CR>`.
+2. Type `:checkhealth socketio` and press `Enter`.
 3. Look at the report and make sure that all six items show `OK`.
 
 ![Health check output showing six passing checks](media/step0-health.png)

@@ -2,7 +2,7 @@
 
 `socketio.nvim` is a simple Socket.IO client plugin for Neovim. It works across all projects with zero per-project setup.
 
-You can send Socket.IO events from a `.sio` request file with `<CR>` or open the interactive dashboard with `:SocketIO`. A Node.js bridge (`bridge/index.js`) uses `socket.io-client` for full Socket.IO support.
+You can send Socket.IO events from a `.sio` request file with `Enter` (`<CR>`) or open the interactive dashboard with `:SocketIO`. A Node.js bridge (`bridge/index.js`) uses `socket.io-client` for full Socket.IO support.
 
 ![socketio.nvim demo](doc/media/demo.gif)
 
@@ -97,7 +97,7 @@ ACK ping
 }
 ```
 
-3. Put the cursor on a block and press `<CR>` (or press `<C-a>` for acknowledgement).
+3. Put the cursor on a block and press `Enter` (`<CR>`), or press `Ctrl+a` (`<C-a>`) for acknowledgement.
 
 The plugin connects on its own, keeps the socket open across operations, and shows `OUT`, `ACK`, and `IN` responses in a live side split. Look at [Quick Start](doc/quick-start.md) for the visual walkthrough.
 
@@ -143,7 +143,7 @@ Type `:checkhealth socketio` inside Neovim to confirm that Neovim, Node.js, `npm
 
 Use `###` lines to divide request blocks. File-level `@var = value` variables and block headers accept `${ENV_VAR}` and `{{var}}` values. Supported headers are `Url:`, `Namespace:`, `Profile:`, `Token:`, `Auth:`, `Headers:`, `Query:`, `Ack:`, and `Timeout:`. Dynamic tokens include `{{$timestamp}}`, `{{$unix}}`, `{{$iso}}`, `{{$randomInt}}`, and `{{$uuid}}`.
 
-Accepted directives include `EMIT <event>`, `ACK <event>`, `LISTEN <event>`, `UNLISTEN <event>`, `CONNECT [profile|url]`, and `DISCONNECT`. In `.sio` buffers, `<CR>` or `<C-s>` sends the block under cursor, `<C-a>` requests acknowledgement, and `]]` or `[[` moves between blocks. Inside the response split, `q` closes, `x` clears, `y` copies, `P` pauses updates, and `u` opens the dashboard. See [Request Files](doc/sio-files.md) for the complete reference.
+Accepted directives include `EMIT <event>`, `ACK <event>`, `LISTEN <event>`, `UNLISTEN <event>`, `CONNECT [profile|url]`, and `DISCONNECT`. In `.sio` buffers, `Enter` (`<CR>`) or `Ctrl+s` (`<C-s>`) sends the block under cursor, `Ctrl+a` (`<C-a>`) requests acknowledgement, and `]]` or `[[` moves between blocks. Inside the response split, `q` closes, `x` clears, `y` copies, `P` pauses updates, and `u` opens the dashboard. See [Request Files](doc/sio-files.md) for the complete reference.
 
 ## Configuration Details
 
@@ -179,12 +179,12 @@ Emit history saves to `stdpath("data")/socketio_nvim/history.json` up to `histor
 
 ## Interactive UI Keymaps
 
-The dashboard displays a header, event pane, JSON payload pane, event log pane, and footer. It adapts to narrow or short terminals and closes all panes when one main pane closes. Press `<Tab>` and `<S-Tab>` in normal mode to cycle between panes.
+The dashboard displays a header, event pane, JSON payload pane, event log pane, and footer. It adapts to narrow or short terminals and closes all panes when one main pane closes. Press `Tab` and `Shift+Tab` (`<S-Tab>`) in normal mode to cycle between panes.
 
 Event and payload panes:
 
-- `<CR>` or `<C-s>`: emit the current event with the active ACK flag
-- `<C-a>`: emit the current event and wait for an acknowledgement
+- `Enter` (`<CR>`) or `Ctrl+s` (`<C-s>`): emit the current event with the active ACK flag
+- `Ctrl+a` (`<C-a>`): emit the current event and wait for an acknowledgement
 - `A`: toggle ACK mode (`[ACK]` shows in the emitter titles)
 - `=`: format the JSON payload
 - `q`: close the UI, or `?` to open built-in help
@@ -198,7 +198,7 @@ Log pane:
 - `l` or `L`: add or remove a named event listener
 - `x`: clear the event log
 - `y`: copy the payload or message under the cursor
-- `<CR>`: replay the event from the log entry under the cursor
+- `Enter` (`<CR>`): emit the event from the log entry under the cursor again
 - `P`: pause or resume live log updates (`[PAUSED]` shows in the header)
 - `p`: switch profile from saved profiles
 - `e`: load a saved event template into the emitter

@@ -421,7 +421,7 @@ function buildOverviewExtras(agentPrompts) {
     <div class="hero-kicker">Neovim 0.10+ &middot; Node.js 18+ &middot; Zero per-project setup</div>
     <h1>socketio.nvim</h1>
     <p class="hero-desc">
-      A universal Socket.IO client for Neovim. Send Socket.IO events from a single <code>.sio</code> request file with <code>&lt;CR&gt;</code>, or explore live traffic, acknowledgements, and saved profiles in an adaptive dashboard.
+      A universal Socket.IO client for Neovim. Send Socket.IO events from a single <code>.sio</code> request file with <code>Enter</code> (<code>&lt;CR&gt;</code>), or explore live traffic, acknowledgements, and saved profiles in an adaptive dashboard.
     </p>
     <div class="hero-actions">
       <a class="btn-primary" href="installation.html">Start Step 1: Installation &rarr;</a>
@@ -433,7 +433,7 @@ function buildOverviewExtras(agentPrompts) {
   <section class="feature-grid">
     <div class="feature-card">
       <h3>Single-File .sio Workflow</h3>
-      <p>Type <code>:SocketIONew</code> in a project folder, put the cursor on an <code>EMIT</code> or <code>ACK</code> block, and press <code>&lt;CR&gt;</code> to connect on its own and read responses in a live side split.</p>
+      <p>Type <code>:SocketIONew</code> in a project folder, put the cursor on an <code>EMIT</code> or <code>ACK</code> block, and press <code>Enter</code> (<code>&lt;CR&gt;</code>) to connect on its own and read responses in a live side split.</p>
     </div>
     <div class="feature-card">
       <h3>Interactive Multi-Pane UI</h3>
@@ -529,11 +529,11 @@ function build() {
         `<h2 id="visual-preview">Visual Preview</h2>` +
         `<figure class="media-figure">` +
         `<img src="media/step1-sio-run.png" alt="Running an EMIT echo block inside a .sio file" onclick="openLightbox(this)">` +
-        `<figcaption>Press &lt;CR&gt; on a block to connect and open the live response split.</figcaption>` +
+        `<figcaption>Press Enter (&lt;CR&gt;) on a block to connect and open the live response split.</figcaption>` +
         `</figure>` +
         `<figure class="media-figure">` +
         `<img src="media/step2-sio-ack.png" alt="Running an ACK ping block showing latency in milliseconds" onclick="openLightbox(this)">` +
-        `<figcaption>ACK blocks and &lt;C-a&gt; display round-trip latency and incoming server push payloads.</figcaption>` +
+        `<figcaption>ACK blocks and Ctrl+a (&lt;C-a&gt;) display round-trip latency and incoming server push payloads.</figcaption>` +
         `</figure>`;
     }
 
